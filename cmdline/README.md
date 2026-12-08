@@ -27,7 +27,7 @@ This tool allows to run NetBeans Java code checker without the NetBeans IDE. Thi
 
 #### To Build
 
-* Apache NetBeans 31
+* Apache NetBeans 32
 * JDK 21, JDK 25
 * bash
 * Apache ant 1.9.9 or above
@@ -42,7 +42,7 @@ This tool allows to run NetBeans Java code checker without the NetBeans IDE. Thi
 Build using:
 
 ```
-$ ant -DNETBEANS_PLATFORM=<path-to-NetBeans-31> -DJDK21=<path-to-JDK-21> -DJDK25=<path-to-JDK-25> build-and-test
+$ ant -DNETBEANS_PLATFORM=<path-to-NetBeans-32> -DJDK21=<path-to-JDK-21> -DJDK25=<path-to-JDK-25> build-and-test
 ```
 
 The built product is in tool/build/jackpot.

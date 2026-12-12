@@ -47,6 +47,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -587,7 +588,8 @@ public class Main {
                     List<MessageImpl> problems = apply(nestedProgress, occurrences, globalConfig.out);
 
                     for (MessageImpl problem : problems) {
-                        System.err.println(problem.kind.name().toLowerCase() + ": " + problem.text);
+                        //Locale.ROOT: user-visible output, avoid e.g. Turkish "warnıng"
+                        System.err.println(problem.kind.name().toLowerCase(Locale.ROOT) + ": " + problem.text);
                     }
 
                     return problems.isEmpty() ? GroupResult.SUCCESS : GroupResult.FAILURE;

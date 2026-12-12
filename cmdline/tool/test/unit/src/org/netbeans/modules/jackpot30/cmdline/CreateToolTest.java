@@ -85,7 +85,13 @@ public class CreateToolTest extends MainTest {
         //a rewrite that relocates original code into newly generated code computes its
         //diff through a scratch Document (CasualDiff), which the standalone tool's class
         //closure does not provide unless registered (StandaloneDocumentFactory and
-        //BaseDocumentServices); without them the rewrite is silently not applied
+        //BaseDocumentServices); without them the rewrite is silently not applied.
+        //
+        //this test lives in CreateToolTest (not MainTest) on purpose: the missing
+        //services are a property of the standalone jar's class closure, which
+        //MainTest, running the tool in-process against the module classpath, cannot
+        //observe; and running a scratch Document here in-process would initialize
+        //AWT/Swing in the shared test JVM for later tests
         String golden =
             "package test;\n" +
             "public class Test {\n" +

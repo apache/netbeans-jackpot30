@@ -325,7 +325,10 @@ public abstract class CreateStandaloneJar extends NbTestCase {
 
             while (resources.hasMoreElements()) {
                 //keep only implementations that are part of the standalone jar;
-                //MetaInfServicesLookup rejects the whole file if one class is missing:
+                //MetaInfServicesLookup rejects the whole file if one class is missing.
+                //Checks `out` (the exact jar contents) rather than `done`, which also
+                //holds FQNs rejected by ALLOWED_DOMAINS/exclude patterns or absent
+                //from the classpath; the jar keys are escapeJavaxLang-translated names:
                 for (String line : new String(readFile(resources.nextElement()), StandardCharsets.UTF_8).split("\n")) {
                     String impl = line.trim();
                     if (impl.isEmpty() || impl.startsWith("#") || out.containsKey(escapeJavaxLang(info, impl.replace('.', '/') + ".class"))) {

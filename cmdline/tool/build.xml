@@ -115,7 +115,7 @@
         <property name="test.nbjdk.home" location="${nbjdk.home}" />
         <!--<condition property="test.bootclasspath.prepend.args"-->
         <property name="test.run.args"
-                  value="--limit-modules=java.base,java.xml,java.prefs,java.management,java.logging,java.desktop,java.instrument,java.naming,jdk.zipfs --add-opens=java.base/java.net=ALL-UNNAMED" />
+                  value="--limit-modules=java.base,java.xml,java.prefs,java.management,java.logging,java.desktop,java.instrument,java.naming,jdk.zipfs --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.desktop/javax.swing.text=ALL-UNNAMED" />
     </target>
 
 </project>

@@ -112,8 +112,6 @@ import org.netbeans.spi.java.hints.HintContext;
 import org.netbeans.spi.java.queries.SourceLevelQueryImplementation2;
 import org.openide.filesystems.FileObject;
 import org.openide.filesystems.FileUtil;
-import org.openide.loaders.DataObject;
-import org.openide.loaders.DataObjectNotFoundException;
 import org.openide.text.PositionRef;
 import org.openide.util.Exceptions;
 import org.openide.util.Lookup;
@@ -915,16 +913,9 @@ public class Main {
         } else {
             for (ModificationResult mr : diffs) {
                 mr.commit();
+                //ensure all modified files are saved:
                 for (FileObject file : mr.getModifiedFileObjects()) {
-                    Savable sc = null;
-                    try {
-                        sc = DataObject.find(file).getLookup().lookup(Savable.class);
-                    } catch (DataObjectNotFoundException ex) {
-                        //no DataObject - nothing to save
-                    }
-                    if (sc == null) {
-                        sc = file.getLookup().lookup(Savable.class);
-                    }
+                    Savable sc = file.getLookup().lookup(Savable.class);
                     if (sc != null) {
                         sc.save();
                     }

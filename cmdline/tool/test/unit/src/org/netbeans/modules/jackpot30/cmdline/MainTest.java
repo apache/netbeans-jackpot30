@@ -322,6 +322,49 @@ public class MainTest extends NbTestCase {
                       "--apply");
     }
 
+    public void testHintFileDocumentBasedRewrite() throws Exception {
+        String golden =
+            "package test;\n" +
+            "public class Test {\n" +
+            "    private void test(int[] array) {\n" +
+            "        for (int v : array) {\n" +
+            "            System.out.println(v);\n" +
+            "        }\n" +
+            "    }\n" +
+            "}\n";
+
+        doRunCompiler(golden,
+                      null,
+                      null,
+                      "src/test/Test.java",
+                      "package test;\n" +
+                      "public class Test {\n" +
+                      "    private void test(int[] array) {\n" +
+                      "        for (int i = 0; i < array.length; i++) {\n" +
+                      "            int v = array[i];\n" +
+                      "            System.out.println(v);\n" +
+                      "        }\n" +
+                      "    }\n" +
+                      "}\n",
+                      "test-rule.hint",
+                      "\"Enhanced for\":\n" +
+                      "for (int $i = 0; $i < $array.length; $i++) {\n" +
+                      "    $T $var = $array[$i];\n" +
+                      "    $stmts$;\n" +
+                      "} :: !referencedIn($i, $stmts$)\n" +
+                      "=>\n" +
+                      "for ($T $var : $array) {\n" +
+                      "    $stmts$;\n" +
+                      "}\n" +
+                      ";;\n",
+                      null,
+                      "--hint-file",
+                      "${workdir}/test-rule.hint",
+                      "--source",
+                      "1.8",
+                      "--apply");
+    }
+
     public void testCustomCondition() throws Exception {
         String golden =
             "package test;\n" +

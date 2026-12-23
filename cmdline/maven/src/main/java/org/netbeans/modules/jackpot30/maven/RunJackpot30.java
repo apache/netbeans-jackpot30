@@ -105,8 +105,12 @@ public abstract class RunJackpot30 extends AbstractMojo {
             cmdLine.addAll(0, Arrays.asList(launcher.toAbsolutePath().toString(),
                     "-classpath", Main.class.getProtectionDomain().getCodeSource().getLocation().getPath(),
                     "-XX:+IgnoreUnrecognizedVMOptions",
+                    //same flags as the jackpot launcher script: the scratch Document
+                    //(CasualDiff/BaseDocument) needs them for document-based rewrites:
+                    "-Djava.awt.headless=true",
                     "--add-opens=java.base/java.net=ALL-UNNAMED",
                     "--add-opens=java.desktop/sun.awt=ALL-UNNAMED",
+                    "--add-opens=java.desktop/javax.swing.text=ALL-UNNAMED",
                     Main.class.getCanonicalName()));
             if (new ProcessBuilder(cmdLine).inheritIO().start().waitFor() != 0) {
                 throw new MojoExecutionException("jackpo30 failed.");

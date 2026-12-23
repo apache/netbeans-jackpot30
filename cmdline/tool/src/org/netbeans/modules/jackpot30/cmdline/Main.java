@@ -47,6 +47,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -582,9 +583,14 @@ public class Main {
                 occurrences = filterBatchResult(occurrences, patch);
 
                 if (globalConfig.apply) {
-                    apply(nestedProgress, occurrences, globalConfig.out);
+                    List<MessageImpl> problems = apply(nestedProgress, occurrences, globalConfig.out);
 
-                    return GroupResult.SUCCESS; //TODO: WarningsAndErrors?
+                    for (MessageImpl problem : problems) {
+                        //Locale.ROOT: user-visible output, avoid e.g. Turkish "warnıng"
+                        System.err.println(problem.kind.name().toLowerCase(Locale.ROOT) + ": " + problem.text);
+                    }
+
+                    return problems.isEmpty() ? GroupResult.SUCCESS : GroupResult.FAILURE;
                 } else {
                     findOccurrences(nestedProgress, occurrences, hints, wae);
 
@@ -889,7 +895,13 @@ public class Main {
         System.out.println(b);
     }
 
-    private static void apply(ProgressHandleWrapper progress, BatchResult rawOccurrences, Writer out) throws IOException {
+    /**
+     * @return problems reported by the engine while computing or applying the
+     *         fixes; a file whose fix fails produces a problem and keeps all of
+     *         its original content, so a non-empty list means the result is
+     *         incomplete.
+     */
+    private static List<MessageImpl> apply(ProgressHandleWrapper progress, BatchResult rawOccurrences, Writer out) throws IOException {
         List<MessageImpl> problems = new LinkedList<MessageImpl>();
         Collection<ModificationResult> diffs = BatchUtilities.applyFixes(rawOccurrences, progress, new AtomicBoolean(), new ArrayList<RefactoringElementImplementation>(), null, true, problems);
 
@@ -910,6 +922,8 @@ public class Main {
                 }
             }
         }
+
+        return problems;
     }
 
     private static void printHints(ClassPath sourceFrom, ClassPath binaryFrom) throws IOException {

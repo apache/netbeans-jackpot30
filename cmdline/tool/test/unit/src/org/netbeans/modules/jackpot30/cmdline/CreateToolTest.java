@@ -71,15 +71,17 @@ public class CreateToolTest extends MainTest {
 
             int actualExitCode = p.waitFor();
 
-            assertEquals(exitcode, actualExitCode);
-
             outCopy.doJoin();
             errCopy.doJoin();
+
+            //after the streams are joined, so that the message can include stderr:
+            assertEquals("exit code; stderr=" + output[1], exitcode, actualExitCode);
         } catch (Throwable t) {
             throw new IOException(t);
         }
     }
     
+
     private static final Set<String> MUST_CONTAIN = new HashSet<String>(Arrays.asList(" 1 failure", "/h.test/neg", "Tests run: 2,  Failures: 1"));
     private static final Set<String> MUST_NOT_CONTAIN = new HashSet<String>(Arrays.asList("/h.test/pos"));
 
